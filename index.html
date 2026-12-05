@@ -291,7 +291,7 @@ body.locked{overflow:hidden}
       <p class="mono hero-loc">Mumbai, India · Data Scientist</p>
       <h1>Ismail Wangde</h1>
       <p class="hero-thesis">Turning real problems into AI tools people use.</p>
-      <p class="hero-role">Data Scientist at <b>Fundly.ai</b>, building AI commerce advisor and credit risk models. Before that, 4TB pipelines at InventoHub and medical imaging research at Nanavati Hospital.</p>
+      <p class="hero-role">Data Scientist at <b>Fundly.ai</b>, building Orb, an AI commerce advisor, Hindi AI calling agents and credit risk models. Before that, 4TB pipelines at InventoHub and medical imaging research at Nanavati Hospital.</p>
       <ul class="hero-links">
         <li><a href="https://github.com/ismailwangde">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/ismailwangde/">LinkedIn</a></li>
@@ -336,7 +336,7 @@ body.locked{overflow:hidden}
       <figure class="feat-media">
         <div class="device">
           <div class="device-screen">
-            <video controls playsinline preload="none" poster="assets/cookassist-poster.webp" aria-label="Cookassist demo: the assistant greeting in Hindi, planning the day's meals and reading recipe steps aloud."><source src="assets/cookassist-demo.mp4" type="video/mp4"></video>
+            <video controls playsinline preload="none" poster="assets/cookassist-poster.webp?v=2" aria-label="Cookassist demo: the assistant greeting in Hindi, planning the day's meals and reading recipe steps aloud."><source src="assets/cookassist-demo.mp4?v=2" type="video/mp4"></video>
           </div>
         </div>
         <figcaption>One-minute demo, with sound — it speaks Hindi.</figcaption>
@@ -535,13 +535,25 @@ body.locked{overflow:hidden}
     ],
     fundly:[
       {
-        id:"orb", title:"Orb", kicker:"Drug-alert matching · AWS",
-        tag:"In build", state:"progress", frank:"Orb", franknote:"Government drug alerts, matched to our own stock every morning",
-        flow:["Commerce business AI expert"],
-        desc:"Catches recalled or fake medicine batches in our own purchases and sales.",
-        lede:"I'm building a check that runs every morning against the regulator's list of bad medicine batches.",
-        steps:["Pull CDSCO's substandard and counterfeit alerts", "Clean batch numbers so they compare reliably", "Match them against our purchases and sales", "List affected chemists for a person to review"],
-        tech:["AWS Step Functions","EventBridge","S3","Python","Regex matching"],
+        id:"orb", title:"Orb", kicker:"Pharma commerce AI advisor · AWS",
+        tag:"In build", state:"progress",
+        flow:["stock · sales · purchases","market chatter · market data","→ one insight per product"],
+        desc:"Tells business heads what to do about each medicine we sell, every morning.",
+        lede:"I'm building Orb, an AI advisor for Fundly's medicine distribution business. Every morning it reads stock, sales, purchases, market chatter and market data, and gives business heads one insight per product, with options and the numbers behind each.",
+        steps:["One morning run pulls stock, sales, purchases, market chatter and market data", "Rules turn them into signals: stock piling up, shortages, thin margins, room to raise price, buyers who stopped buying", "Signals become one insight per product; each issue comes with options and worked numbers, and AI-written text is checked number by number", "It detects what the team did and measures the result two weeks later", "Advice only, with one exception I built first: batches on the regulator's (CDSCO) substandard and fake-drug lists are blocked automatically"],
+        tech:["AWS Step Functions","AWS Lambda","LLM agents","Python","SQL","Rules engine"],
+        links:[]
+      },
+      {
+        id:"calling", title:"AI Calling", kicker:"Hindi voice agents · LLM",
+        tag:"In testing", state:"progress",
+        poster:"assets/agents-office.webp",
+        alt:"An isometric 'agents office' room for the Delivery Caller agent: its tools and limits on the left wall, its call outcomes on the right wall, and a robot asking 'Invoice mil gaya?'.",
+        credit:"The agents office, a view I built so anyone can see what each agent did. Numbers are from laptop test calls.",
+        desc:"Voice agents that call chemists in Hindi about payments and deliveries.",
+        lede:"I'm building voice agents that phone chemists in Hindi and Hinglish over real phone lines: payment reminders, checking that a delivery arrived complete, and an AI relationship manager that can look up products and take orders on the call. An LLM writes every line the bot speaks and turns the chemist's reply into a clear outcome.",
+        steps:["The agent gets the facts from our records and opens the call in Hindi", "Speech-to-text hears the reply; the LLM reads it into an outcome: paid, promised date, part payment, items short or damaged, call back later", "Hard rules: amounts copied exactly from records, no promised refunds or discounts, and an honest answer when asked if it's a bot", "Test suites of tricky calls, plus latency checks, run before every prompt change", "The agents office shows each agent's tools, limits and results at a glance"],
+        tech:["LLM agents","TypeScript","Fastify","Exotel telephony","Sarvam speech-to-text / TTS","MongoDB","Redis","Prompt evaluation"],
         links:[]
       },
       {
