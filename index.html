@@ -500,6 +500,18 @@ body.locked{overflow:hidden}
         links:[{t:"Set it up",u:"https://ismailwangde.github.io/spend-tracker/"}]
       },
       {
+        id:"agentsoffice", title:"Agents Office", kicker:"Agent observability · Claude skill",
+        tag:"Claude skill", state:"",
+        poster:"assets/agents-office.webp",
+        alt:"An isometric room for a Delivery Caller agent: its tools and limits on the left wall, its call outcomes on the right wall, and a robot asking 'Invoice mil gaya?'.",
+        credit:"The Delivery Caller's room. Numbers are from laptop test calls; names, phones and spoken words are left out.",
+        desc:"Shows what an AI agent did, as a room anyone can read in two minutes.",
+        lede:"I built a way to show an AI agent at work as a little office room, so anyone, from the CTO to an investor, can see what it did without reading logs.",
+        steps:["Left wall: the agent's tools, and what it can and can't do", "Right wall: its outbox, what it handed over, with counts", "The robot's face shows working, waiting, stuck or done; click it for a step-by-step work log", "One JSON file per agent draws the whole room, so a new agent is new data, not new code", "Packaged as a Claude skill: point Claude at an agent's code and logs and it builds the room"],
+        tech:["SVG","JavaScript","HTML","Python","Claude skill"],
+        links:[]
+      },
+      {
         id:"ocrqa", title:"OCR + Question Answering", kicker:"NLP · Streamlit app",
         tag:"NLP", state:"",
         poster:"assets/ocr-qa.webp",
@@ -537,7 +549,9 @@ body.locked{overflow:hidden}
       {
         id:"orb", title:"Orb", kicker:"Pharma commerce AI advisor · AWS",
         tag:"In build", state:"progress",
-        flow:["stock · sales · purchases","market chatter · market data","→ one insight per product"],
+        poster:"assets/orb-room.webp",
+        alt:"Orb's first module in the agents office view: tools such as CDSCO lists and a stock switch on the left wall, 21 likely, 6 to check and 1 clashing match on the right wall.",
+        credit:"Orb's first module, the drug-alert check, in my agents office view. Counts from a 12-month backtest and 35 daily pulls; no batch, product or buyer details.",
         desc:"Tells business heads what to do about each medicine we sell, every morning.",
         lede:"I'm building Orb, an AI advisor for Fundly's medicine distribution business. Every morning it reads stock, sales, purchases, market chatter and market data, and gives business heads one insight per product, with options and the numbers behind each.",
         steps:["One morning run pulls stock, sales, purchases, market chatter and market data", "Rules turn them into signals: stock piling up, shortages, thin margins, room to raise price, buyers who stopped buying", "Signals become one insight per product; each issue comes with options and worked numbers, and AI-written text is checked number by number", "It detects what the team did and measures the result two weeks later", "Advice only, with one exception I built first: batches on the regulator's (CDSCO) substandard and fake-drug lists are blocked automatically"],
@@ -547,12 +561,10 @@ body.locked{overflow:hidden}
       {
         id:"calling", title:"AI Calling", kicker:"Hindi voice agents · LLM",
         tag:"In testing", state:"progress",
-        poster:"assets/agents-office.webp",
-        alt:"An isometric 'agents office' room for the Delivery Caller agent: its tools and limits on the left wall, its call outcomes on the right wall, and a robot asking 'Invoice mil gaya?'.",
-        credit:"The agents office, a view I built so anyone can see what each agent did. Numbers are from laptop test calls.",
-        desc:"Voice agents that call chemists in Hindi about payments and deliveries.",
-        lede:"I'm building voice agents that phone chemists in Hindi and Hinglish over real phone lines: payment reminders, checking that a delivery arrived complete, and an AI relationship manager that can look up products and take orders on the call. An LLM writes every line the bot speaks and turns the chemist's reply into a clear outcome.",
-        steps:["The agent gets the facts from our records and opens the call in Hindi", "Speech-to-text hears the reply; the LLM reads it into an outcome: paid, promised date, part payment, items short or damaged, call back later", "Hard rules: amounts copied exactly from records, no promised refunds or discounts, and an honest answer when asked if it's a bot", "Test suites of tricky calls, plus latency checks, run before every prompt change", "The agents office shows each agent's tools, limits and results at a glance"],
+        flow:["payments · outstanding dues","delivery checks","next: back in stock · left cart"],
+        desc:"Voice agents that call chemists in Hindi about payments, dues and deliveries.",
+        lede:"I'm building voice agents that phone chemists in Hindi and Hinglish over real phone lines. An LLM writes every line the bot speaks and turns the chemist's reply into a clear outcome the team can act on.",
+        steps:["Live use cases: payment reminders, outstanding dues, and checking that a delivery arrived complete", "Coming next: calling a buyer when a product they couldn't find on our commerce platform is back in stock, and calling buyers who left items in their cart", "Speech-to-text hears the reply; the LLM reads it into an outcome: paid, promised date, part payment, items short or damaged, call back later", "Hard rules: amounts copied exactly from records, no promised refunds or discounts, and an honest answer when asked if it's a bot", "Test suites of tricky calls, plus latency checks, run before every prompt change"],
         tech:["LLM agents","TypeScript","Fastify","Exotel telephony","Sarvam speech-to-text / TTS","MongoDB","Redis","Prompt evaluation"],
         links:[]
       },
