@@ -86,7 +86,7 @@ h1,h2,.card-title,.feat-title{
 
 /* ---------- espresso metric band ---------- */
 .strip{background:var(--ink);color:var(--cream)}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-block:24px}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding-block:24px}
 .strip dt{color:#A99483}
 .strip dd{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:clamp(20px,2.7vw,28px);font-variant-numeric:tabular-nums;line-height:1.05;margin-top:5px}
 .strip dd small{font-size:.5em;font-weight:400;color:#A99483;letter-spacing:.08em}
@@ -273,10 +273,8 @@ body.locked{overflow:hidden}
   <div class="wrap">
     <span class="nav-name">Ismail Wangde</span>
     <nav class="nav-links">
-      <a href="#cookassist">Cookassist</a>
-      <a href="#istock">istock</a>
-      <a href="#projects">Projects</a>
       <a href="#work">Work</a>
+      <a href="#products">Things I've built</a>
       <a href="#research">Research</a>
     </nav>
     <a class="nav-cta mono" href="#contact">Get in touch</a>
@@ -309,18 +307,36 @@ body.locked{overflow:hidden}
 
 <div class="strip">
   <div class="wrap">
-    <div><dt class="mono">Experience</dt><dd>2<small> yrs</small></dd></div>
-    <div><dt class="mono">History rebuilt</dt><dd>50<small> mo</small></dd></div>
+    <div><dt class="mono">Experience</dt><dd>2<small> yrs+</small></dd></div>
+    <div><dt class="mono">AI agents built</dt><dd>9</dd></div>
+    <div><dt class="mono">Products built</dt><dd>2</dd></div>
     <div><dt class="mono">Papers published</dt><dd>3</dd></div>
   </div>
 </div>
 
-<section class="sec" id="cookassist">
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head-text">
+        <span class="mono">Data Scientist · Jun 2025 — now</span>
+        <h2>Fundly.ai</h2>
+      </div>
+      <div class="rail-controls" data-for="rail-fundly">
+        <button class="rail-btn" data-dir="-1" aria-label="Scroll Fundly projects left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button class="rail-btn" data-dir="1" aria-label="Scroll Fundly projects right"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <p class="rail-hint">Scroll sideways · click any card for detail</p>
+    <div class="rail-outer"><div class="rail" id="rail-fundly" data-set="fundly"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="products">
   <div class="wrap">
     <div class="feat feat--phone feat--head">
       <div class="feat-body">
         <div class="sec-head-text">
-          <span class="mono">Featured · built and running</span>
+          <span class="mono" style="color:var(--pine)">Things I've built</span>
           <h2>Cookassist</h2>
         </div>
         <p class="feat-lede">A Hindi voice assistant for a home kitchen — it reads the recipe out loud, answers questions mid-cook, and works out what needs prepping for the week.</p>
@@ -345,41 +361,12 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<section class="sec" id="istock">
-  <div class="wrap">
-    <div class="feat feat--flip feat--head">
-      <div class="feat-body">
-        <p class="feat-lede">Transparent equity research, built as a counter to black-box “AI stock picker” products.</p>
-        <p class="body">Every verdict shows the evidence for it and against it, each with the number behind it. No blind buy or sell call.</p>
-        <p class="body">Underneath is a 12-module fundamental scoring engine and a QuantConnect/LEAN harness that tests strategies against real trading costs, and rejects the ones that don't survive.</p>
-        <p class="body">My trading knowledge, not the engineering, was the limit here. The biggest lesson was how few strategies hold up once real costs are counted.</p>
-        <ul class="chips">
-          <li>Python</li><li>QuantConnect / LEAN</li><li>pandas</li><li>Backtesting</li>
-        </ul>
-        <div class="feat-actions">
-          <a href="https://github.com/ismailwangde/istock">View repository</a>
-        </div>
-      </div>
-      <figure class="feat-media">
-        <div class="sec-head-text feat-media-head">
-          <span class="mono">Featured · complete</span>
-          <h2>istock</h2>
-        </div>
-        <div class="mount">
-          <video controls playsinline preload="none" width="1280" height="606" poster="assets/istock-verdicts.webp" aria-label="istock demo walkthrough: the evidence behind a verdict, with supporting and risk signals."><source src="assets/istock-demo.mp4" type="video/mp4"></video>
-        </div>
-        <figcaption>Every signal, and every counter-signal, with the number behind it.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="projects">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-head-text">
-        <span class="mono">Projects</span>
-        <h2>Other things I've built</h2>
+        <span class="mono">Things I've built</span>
+        <h2>More projects</h2>
       </div>
       <div class="rail-controls" data-for="rail-projects">
         <button class="rail-btn" data-dir="-1" aria-label="Scroll projects left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
@@ -392,29 +379,11 @@ body.locked{overflow:hidden}
     <ul class="more-list">
       <li><b>Computer Vision collection</b> <span>detection and tracking, OCR, preprocessing, segmentation</span> <a href="https://github.com/ismailwangde/Computer-Vision">Repo</a></li>
       <li><b>NLP &amp; Speech collection</b> <span>NER, semantic search, OCR question answering, transformers</span> <a href="https://github.com/ismailwangde/Speech-Natural-Language-Processing">Repo</a></li>
-      <li><b>Online Banking on AWS</b> <span>Cognito, SageMaker, Amplify, DynamoDB; LDA credit scoring at 96%</span></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-head-text">
-        <span class="mono">Fundly.ai · Data Science Analyst · Jun 2025 — now</span>
-        <h2>Systems I've shipped</h2>
-      </div>
-      <div class="rail-controls" data-for="rail-fundly">
-        <button class="rail-btn" data-dir="-1" aria-label="Scroll Fundly projects left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
-        <button class="rail-btn" data-dir="1" aria-label="Scroll Fundly projects right"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
-      </div>
-    </div>
-    <p class="rail-hint">Scroll sideways · click any card for detail</p>
-    <div class="rail-outer"><div class="rail" id="rail-fundly" data-set="fundly"></div></div>
-  </div>
-</section>
-
-<section class="sec">
+<section class="sec" id="earlier">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-head-text">
@@ -468,7 +437,7 @@ body.locked{overflow:hidden}
 
 <footer class="foot" id="contact">
   <div class="wrap">
-    <p>Open to Data Science, AI Analytics &amp; AI Engineering roles</p>
+    <p>Open to Data Science, AI Engineering &amp; AI Product roles</p>
     <ul class="foot-links">
       <li><a href="mailto:wangdeismail@gmail.com">wangdeismail@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/ismailwangde/">LinkedIn</a></li>
@@ -488,16 +457,15 @@ body.locked{overflow:hidden}
   var DATA = {
     projects:[
       {
-        id:"spend", title:"Spend Tracker", kicker:"Personal automation · Apps Script",
-        get:{t:"ismailwangde.github.io/spend-tracker",u:"https://ismailwangde.github.io/spend-tracker/"},
-        tag:"In daily use", state:"",
-        poster:"assets/spend-widget.webp",
-        alt:"iPhone home-screen widget showing September spend, a day-by-day bar chart, and totals by category.",
-        desc:"Logs every bank debit automatically, straight from the SMS.",
-        lede:"I built a tracker where every bank debit SMS lands in my spending, sorted by category, within seconds.",
-        steps:["An iOS automation picks up each bank SMS", "A per-bank parser pulls out the amount and payee", "Duplicates are dropped and the payment is categorised", "Home-screen widgets show daily and per-category spend"],
-        tech:["Google Apps Script","iOS Shortcuts","Scriptable","Google Sheets","Regex parsing"],
-        links:[{t:"Set it up",u:"https://ismailwangde.github.io/spend-tracker/"}]
+        id:"istock", title:"istock", kicker:"Transparent equity research · Python",
+        tag:"Complete", state:"",
+        poster:"assets/istock-verdicts.webp",
+        alt:"istock showing the evidence behind a stock verdict, with supporting and risk signals and the number behind each.",
+        desc:"Shows the case for and against each stock, instead of a blind buy or sell call.",
+        lede:"Transparent equity research, built as a counter to black-box \u201cAI stock picker\u201d products. Every verdict shows the evidence for it and against it, each with the number behind it.",
+        steps:["A 12-module fundamental scoring engine rates each stock", "Every signal and counter-signal is shown with its number", "A QuantConnect/LEAN harness tests strategies against real trading costs and rejects the ones that don't survive", "Biggest lesson: few strategies hold up once real costs are counted"],
+        tech:["Python","QuantConnect / LEAN","pandas","Backtesting"],
+        links:[{t:"Repository",u:"https://github.com/ismailwangde/istock"}]
       },
       {
         id:"agentsoffice", title:"Agents Office", kicker:"Agent observability · Claude skill",
@@ -510,6 +478,18 @@ body.locked{overflow:hidden}
         steps:["Left wall: the agent's tools, and what it can and can't do", "Right wall: its outbox, what it handed over, with counts", "The robot's face shows working, waiting, stuck or done; click it for a step-by-step work log", "Three layouts: one room, rooms joined by hand-over belts, or a draggable graph of the agents with their inputs, services and tables", "One JSON file draws the whole page, and it warns when the picture gets crowded, so a new agent is new data, not new code", "Packaged as a Claude skill: point Claude at an agent's code and logs and it builds the room"],
         tech:["SVG","JavaScript","HTML","Python","Claude skill"],
         links:[]
+      },
+      {
+        id:"spend", title:"Spend Tracker", kicker:"Personal automation · Apps Script",
+        get:{t:"ismailwangde.github.io/spend-tracker",u:"https://ismailwangde.github.io/spend-tracker/"},
+        tag:"In daily use", state:"",
+        poster:"assets/spend-widget.webp",
+        alt:"iPhone home-screen widget showing September spend, a day-by-day bar chart, and totals by category.",
+        desc:"Logs every bank debit automatically, straight from the SMS.",
+        lede:"I built a tracker where every bank debit SMS lands in my spending, sorted by category, within seconds.",
+        steps:["An iOS automation picks up each bank SMS", "A per-bank parser pulls out the amount and payee", "Duplicates are dropped and the payment is categorised", "Home-screen widgets show daily and per-category spend"],
+        tech:["Google Apps Script","iOS Shortcuts","Scriptable","Google Sheets","Regex parsing"],
+        links:[{t:"Set it up",u:"https://ismailwangde.github.io/spend-tracker/"}]
       },
       {
         id:"ocrqa", title:"OCR + Question Answering", kicker:"NLP · Streamlit app",
@@ -582,10 +562,10 @@ body.locked{overflow:hidden}
       },
       {
         id:"iris", title:"IRIS", kicker:"Multi-agent LLM · Text-to-SQL",
-        tag:"In use", state:"", frank:"IRIS", franknote:"Plain-English questions in, answers from the database out",
+        tag:"Team project", state:"", frank:"IRIS", franknote:"Plain-English questions in, answers from the database out",
         flow:["question → Intent Agent","→ Planner → SQL → answer"],
         desc:"Lets non-technical teams ask the database questions in plain English.",
-        lede:"I designed IRIS so business teams can ask questions in plain English and get answers from the database.",
+        lede:"IRIS lets business teams ask questions in plain English and get answers from the database. I built its Payments part: GTV, collection rate, days-to-settle and outstanding, with rules so the numbers match the dashboards.",
         steps:["An Intent Agent reads the question", "A Query Planner picks the tables", "Few-shot prompting writes the SQL", "The answer comes back in plain English"],
         tech:["Multi-agent LLM","Text-to-SQL","Python","SQL","YAML schema"],
         links:[]
@@ -633,9 +613,9 @@ body.locked{overflow:hidden}
         links:[]
       },
       {
-        id:"databyte", title:"Databyte Services", kicker:"ML Research Intern · Jul 2023 — Dec 2024",
+        id:"databyte", title:"Databyte Services", kicker:"ML Research Intern · Jul — Dec 2023",
         logo:"assets/logo-databyte.webp", logobg:"light",
-        tag:"2023–24", state:"",
+        tag:"2023", state:"",
         frank:"86%", franknote:"detection accuracy across multiple cameras",
         desc:"Suspicious-activity detection across multiple cameras.",
         lede:"ML Research Intern. I built detection of suspicious activity across cameras, at 86% accuracy.",
